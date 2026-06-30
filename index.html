@@ -1335,6 +1335,60 @@ MBTI基础版 + 星盘维度参考 + 生辰信息交叉验证。三个工具互�
 
   body.is-dragging-card * { user-select: none !important; }
   body.is-dragging-card iframe { pointer-events: none !important; }
+
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .deck {
+    width: 100vw;
+    height: 56.25vw; /* 16:9 aspect ratio */
+    max-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide {
+    padding: 4vw 5vw !important;
+    transform: none !important;
+  }
+  .cover-title { font-size: 8vw !important; }
+  .cover-sub { font-size: 3.2vw !important; max-width: 90% !important; }
+  .tier-cover .tier-price { font-size: 10vw !important; }
+  .tier-cover .tier-desc { font-size: 3.2vw !important; max-width: 90% !important; }
+  .tier-badge { font-size: 2.4vw !important; padding: 1.2vw 4vw !important; }
+  .tag { font-size: 2.2vw !important; padding: 0.8vw 2.4vw !important; }
+  h1.title, .h1 { font-size: 8vw !important; }
+  h2.title, .h2 { font-size: 5.5vw !important; }
+  h3, .h3 { font-size: 4.2vw !important; }
+  h4, .h4 { font-size: 3.2vw !important; }
+  .kicker { font-size: 2.4vw !important; }
+  .deck-header { top: 1.5vw; left: 3vw; right: 3vw; font-size: 2vw !important; }
+  .deck-footer { bottom: 1.5vw; left: 3vw; right: 3vw; font-size: 2vw !important; }
+  .content-grid.g2, .content-grid.g3 {
+    grid-template-columns: 1fr !important;
+    gap: 1.5vw !important;
+  }
+  .content-card { padding: 3vw 4vw !important; }
+  .content-card h4 { font-size: 3vw !important; }
+  .content-card p { font-size: 2.5vw !important; }
+  .compare-cards {
+    grid-template-columns: 1fr !important;
+    gap: 2vw !important;
+  }
+  .comparison-table { font-size: 1.8vw !important; }
+  .comparison-table th, .comparison-table td { padding: 1.5vw 1.8vw !important; }
+  .story-text { font-size: 2.8vw !important; max-width: 90% !important; }
+  .hook-body { font-size: 3vw !important; max-width: 90% !important; }
+  .hook-line { font-size: 3.5vw !important; max-width: 90% !important; }
+  .quiz-card { padding: 3vw 4vw !important; }
+  .quiz-card .q { font-size: 2.8vw !important; }
+  .quiz-card .a { font-size: 2.5vw !important; }
+  .final-cta .cta-title { font-size: 5vw !important; }
+  .final-cta .cta-body { font-size: 3vw !important; }
+  .position-line { font-size: 3vw !important; }
+  .tag-row { gap: 1.5vw !important; }
+  .divider-accent { margin: 2vw auto !important; }
+  .transition-text { font-size: 3.5vw !important; }
+}
+
 </style>
 </head>
 <body>
