@@ -833,7 +833,8 @@ MBTI基础版 + 星盘维度参考 + 生辰信息交叉验证。三个工具互�
  *       Slide previews use CSS transform:scale() at design resolution for pixel-perfect layout.
  *   N  quick notes overlay (bottom drawer)
  *   O  slide overview grid
- *   T  cycle themes (reads data-themes on <html> or <body>)
+ *   T  cycle themes (reads data-themes on <html> or <body>
+<div class="mobile-nav"><div class="mobile-nav-btn" onclick="window._pptPrev()">&#9664;</div><div class="mobile-page-indicator"><span id="mobile-page">1/20</span></div><div class="mobile-nav-btn" onclick="window._pptNext()">&#9654;</div></div>)
  *   A  cycle demo animation on current slide
  *   URL hash #/N  deep-link to slide N (1-based)
  *   Progress bar auto-managed
@@ -1389,9 +1390,60 @@ MBTI基础版 + 星盘维度参考 + 生辰信息交叉验证。三个工具互�
   .transition-text { font-size: 3.5vw !important; }
 }
 
+
+
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .deck { width: 100vw; height: 100vh; height: 100dvh; position: relative; overflow: hidden; }
+  .slide { padding: 3vw 4vw !important; transform: none !important; }
+  .cover-title { font-size: 7vw !important; line-height: 1.15 !important; }
+  .cover-sub { font-size: 3vw !important; max-width: 92% !important; margin-top: 2vw !important; }
+  .tier-cover .tier-price { font-size: 11vw !important; }
+  .tier-cover .tier-desc { font-size: 3.2vw !important; max-width: 90% !important; }
+  .tier-badge { font-size: 2.5vw !important; padding: 1vw 4vw !important; }
+  .tag { font-size: 2.2vw !important; padding: 0.6vw 2vw !important; }
+  h1.title, .h1 { font-size: 7vw !important; margin-bottom: 2vw !important; }
+  h2.title, .h2 { font-size: 5vw !important; margin-bottom: 2vw !important; }
+  h3, .h3 { font-size: 3.8vw !important; }
+  h4, .h4 { font-size: 3vw !important; }
+  .kicker { font-size: 2.2vw !important; }
+  .deck-header { top: 1.5vw; left: 3vw; right: 3vw; font-size: 2vw !important; }
+  .deck-footer { bottom: 8vw; left: 3vw; right: 3vw; font-size: 2vw !important; }
+  .content-grid.g2, .content-grid.g3 { grid-template-columns: 1fr !important; gap: 1.5vw !important; }
+  .content-card { padding: 2.5vw 3vw !important; }
+  .content-card h4 { font-size: 2.8vw !important; }
+  .content-card p { font-size: 2.3vw !important; line-height: 1.5 !important; }
+  .compare-cards { grid-template-columns: 1fr !important; gap: 2vw !important; margin-top: 2vw !important; }
+  .comp-card { padding: 2.5vw 3vw !important; }
+  .comp-card .level { font-size: 2.8vw !important; }
+  .comp-card .solve { font-size: 2.3vw !important; }
+  .comparison-table { font-size: 1.6vw !important; }
+  .comparison-table th, .comparison-table td { padding: 1.2vw 1.5vw !important; }
+  .story-text { font-size: 2.6vw !important; max-width: 92% !important; line-height: 1.6 !important; }
+  .hook-body { font-size: 2.8vw !important; max-width: 92% !important; }
+  .hook-line { font-size: 3.2vw !important; max-width: 92% !important; }
+  .quiz-card { padding: 2.5vw 3vw !important; margin-bottom: 2vw !important; }
+  .quiz-card .q { font-size: 2.6vw !important; }
+  .quiz-card .a { font-size: 2.3vw !important; }
+  .final-cta .cta-title { font-size: 5vw !important; }
+  .final-cta .cta-body { font-size: 2.8vw !important; }
+  .position-line { font-size: 2.8vw !important; }
+  .tag-row { gap: 1.2vw !important; }
+  .divider-accent { margin: 2vw auto !important; }
+  .transition-text { font-size: 3.2vw !important; }
+  .notes { display: none !important; }
+  .mobile-nav { display: flex !important; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; justify-content: space-between; align-items: center; padding: 2vw 4vw; background: rgba(253,246,240,0.95); backdrop-filter: blur(10px); border-top: 1px solid rgba(120,40,30,.1); }
+  .mobile-nav-btn { width: 12vw; height: 8vw; border-radius: 2vw; border: 1.5px solid rgba(192,57,43,.3); background: rgba(255,255,255,.8); color: #c0392b; font-size: 4vw; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
+  .mobile-nav-btn:active { background: rgba(192,57,43,.15); }
+  .mobile-page-indicator { font-size: 2.5vw; color: #9a7a72; font-weight: 500; }
+}
+.mobile-nav { display: none; }
+@media (hover: none) and (pointer: coarse) { .mobile-nav { display: flex !important; } }
+
 </style>
 </head>
 <body>
+<div class="mobile-nav"><div class="mobile-nav-btn" onclick="window._pptPrev()">&#9664;</div><div class="mobile-page-indicator"><span id="mobile-page">1/20</span></div><div class="mobile-nav-btn" onclick="window._pptNext()">&#9654;</div></div>
 
 <div id="stage">
   <div class="pcard pcard-preview" id="card-cur" style="--dot-color:#58a6ff">
@@ -1745,6 +1797,44 @@ MBTI基础版 + 星盘维度参考 + 生辰信息交叉验证。三个工具互�
   timerCount.textContent = (idx + 1) + ' / ' + total;
 })();
 </` + `script>
+<script>
+(function() {
+  var touchStartX = 0, touchStartY = 0;
+  function slides() { return document.querySelectorAll('.deck > .slide'); }
+  function activeIdx() {
+    var a = -1;
+    slides().forEach(function(s, i) { if (s.classList.contains('is-active')) a = i; });
+    return a;
+  }
+  function goNext() {
+    var idx = activeIdx(), all = slides();
+    if (idx < all.length - 1) {
+      all.forEach(function(s, i) { s.classList.toggle('is-active', i === idx + 1); s.classList.toggle('is-prev', i < idx + 1); s.style.display = i === idx + 1 ? 'flex' : 'none'; });
+      var el = document.getElementById('mobile-page');
+      if (el) el.textContent = (idx + 2) + '/' + all.length;
+    }
+  }
+  function goPrev() {
+    var idx = activeIdx(), all = slides();
+    if (idx > 0) {
+      all.forEach(function(s, i) { s.classList.toggle('is-active', i === idx - 1); s.classList.toggle('is-prev', i < idx - 1); s.style.display = i === idx - 1 ? 'flex' : 'none'; });
+      var el = document.getElementById('mobile-page');
+      if (el) el.textContent = idx + '/' + all.length;
+    }
+  }
+  window._pptNext = goNext;
+  window._pptPrev = goPrev;
+  document.addEventListener('touchstart', function(e) { touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }, {passive: true});
+  document.addEventListener('touchend', function(e) {
+    var dx = e.changedTouches[0].clientX - touchStartX, dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) { if (dx < -30) goNext(); else if (dx > 30) goPrev(); }
+  }, {passive: true});
+  setTimeout(function() {
+    if (slides().length > 0 && activeIdx() < 0) { slides()[0].classList.add('is-active'); slides()[0].style.display = 'flex'; }
+  }, 500);
+})();
+</script>
+
 </body></html>`;
     }
 
@@ -1838,5 +1928,43 @@ MBTI基础版 + 星盘维度参考 + 生辰信息交叉验证。三个工具互�
 })();
 
 </script>
+<script>
+(function() {
+  var touchStartX = 0, touchStartY = 0;
+  function slides() { return document.querySelectorAll('.deck > .slide'); }
+  function activeIdx() {
+    var a = -1;
+    slides().forEach(function(s, i) { if (s.classList.contains('is-active')) a = i; });
+    return a;
+  }
+  function goNext() {
+    var idx = activeIdx(), all = slides();
+    if (idx < all.length - 1) {
+      all.forEach(function(s, i) { s.classList.toggle('is-active', i === idx + 1); s.classList.toggle('is-prev', i < idx + 1); s.style.display = i === idx + 1 ? 'flex' : 'none'; });
+      var el = document.getElementById('mobile-page');
+      if (el) el.textContent = (idx + 2) + '/' + all.length;
+    }
+  }
+  function goPrev() {
+    var idx = activeIdx(), all = slides();
+    if (idx > 0) {
+      all.forEach(function(s, i) { s.classList.toggle('is-active', i === idx - 1); s.classList.toggle('is-prev', i < idx - 1); s.style.display = i === idx - 1 ? 'flex' : 'none'; });
+      var el = document.getElementById('mobile-page');
+      if (el) el.textContent = idx + '/' + all.length;
+    }
+  }
+  window._pptNext = goNext;
+  window._pptPrev = goPrev;
+  document.addEventListener('touchstart', function(e) { touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }, {passive: true});
+  document.addEventListener('touchend', function(e) {
+    var dx = e.changedTouches[0].clientX - touchStartX, dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) { if (dx < -30) goNext(); else if (dx > 30) goPrev(); }
+  }, {passive: true});
+  setTimeout(function() {
+    if (slides().length > 0 && activeIdx() < 0) { slides()[0].classList.add('is-active'); slides()[0].style.display = 'flex'; }
+  }, 500);
+})();
+</script>
+
 </body>
 </html>
